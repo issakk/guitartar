@@ -11,7 +11,7 @@ Android 吉他独奏音频 → 指弹六线谱（TAB），纯端侧离线运行�
 - 推理：ONNX Runtime Android + Spotify Basic Pitch（`nmp.onnx`，Apache-2.0）
 - 音频：MediaExtractor + MediaCodec 解码，重采样到 22.05kHz 单声道
 - 六线谱：Compose Canvas 自绘；播放：AudioTrack 流式播放 + Karplus-Strong 吉他合成
-- 权限：仅通过 SAF 选择本地音频，不申请网络权限
+- 权限：通过 SAF 选择本地音频或 `RECORD_AUDIO` 麦克风录音，不申请网络权限
 
 ## 流水线
 
@@ -30,7 +30,8 @@ Android 吉他独奏音频 → 指弹六线谱（TAB），纯端侧离线运行�
 
 ```
 app/src/main/java/com/guitartar/app/
-  audio/PcmDecoder.kt          # 音频解码与重采样
+  audio/PcmDecoder.kt          # 音频文件解码与重采样
+  audio/AudioRecorder.kt       # 麦克风 22.05kHz PCM 录音
   transcription/               # Basic Pitch ONNX 推理与音符解码
   tab/                         # 节拍估计、弦品分配、量化
   playback/                    # 吉他合成与 AudioTrack 播放
@@ -43,12 +44,11 @@ app/src/main/assets/nmp.onnx   # Basic Pitch 模型（226KB）
 ## 当前状态（v0.1 骨架）
 
 - [x] 项目骨架、GitHub Actions 构建
-- [x] 音频导入、解码、重采样
+- [x] 音频导入（文件 + 麦克风录制）、解码/重采样
 - [x] Basic Pitch 推理 + 音符解码
 - [x] 节拍估计 + 量化 + 弦品 DP
 - [x] 六线谱渲染、播放与高亮
 - [ ] 音符编辑（改弦/品/删除）
-- [ ] 录音输入
 - [ ] TabCNN 弦位辅助、Beat This! 节拍
 - [ ] 真机准确率/性能验证与参数调优
 
