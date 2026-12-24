@@ -24,7 +24,7 @@ object TempoEstimator {
         if (n < (frameRate * 2).toInt()) {
             return TempoInfo(DEFAULT_BPM, 60.0 / DEFAULT_BPM, 0.0)
         }
-        var mean = 0.0
+        var mean = 0f
         for (v in onsetEnvelope) mean += v
         mean /= n
         val env = FloatArray(n) { (onsetEnvelope[it] - mean).coerceAtLeast(0f) }
