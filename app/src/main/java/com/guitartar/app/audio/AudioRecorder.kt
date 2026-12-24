@@ -69,7 +69,7 @@ class AudioRecorder(private val scope: CoroutineScope) {
                             chunks.add(buffer.copyOf(read))
                             var peak = 0f
                             for (i in 0 until read) {
-                                val v = abs(buffer[i]).toFloat() / 32768f
+                                val v = abs(buffer[i].toInt()).toFloat() / 32768f
                                 if (v > peak) peak = v
                             }
                             if (myGeneration == generation) {
